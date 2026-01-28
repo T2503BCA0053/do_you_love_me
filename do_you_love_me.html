@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+    rel="stylesheet" />
+  <title>Do you love me?</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      justify-content: center;
+      align-items: center;
+      background-color: #ec9aa4;
+      font-family: "Quicksand", sans-serif;
+      margin: 0;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      -o-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+      -webkit-transform: translate(-50%, -50%);
+      -moz-transform: translate(-100%, -50%);
+      transition: 0.2s;
+    }
+
+    .question-container {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transition: 0.2s;
+    }
+
+    .tenor-gif-embed {
+      height: 15rem;
+      pointer-events: none;
+      border-radius: 10px;
+      margin-bottom: 3rem;
+    }
+
+    .question {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .btn {
+      position: absolute;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-family: "Quicksand", sans-serif;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: #ff6b81;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0px 4px 15px rgba(255, 107, 129, 0.5);
+      z-index: 10;
+    }
+
+    .btn:hover {
+      background-color: #ffa4b1;
+      transform: scale(1.1);
+      box-shadow: 0px 6px 20px rgba(255, 107, 129, 0.7);
+      text-shadow: 1px 1px 5px rgba(255, 182, 193, 0.8);
+    }
+
+    .yes-btn {
+      right: 54%;
+    }
+
+    .no-btn {
+      left: 54%;
+    }
+
+    .result-container {
+      display: none;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      -o-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+      -webkit-transform: translate(-50%, -50%);
+      -moz-transform: translate(-100%, -50%);
+      transition: 0.2s;
+    }
+
+    .gif-result {
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      max-width: 400px;
+      height: auto;
+      opacity: 0.7;
+    }
+
+    .result-container h2 {
+      font-size: 3.2rem;
+      text-align: center;
+    }
+
+    /* Heart loader */
+    .cssload-main {
+      display: none;
+      position: absolute;
+      content: "";
+      top: 17%;
+      left: 50%;
+      margin: 200px auto 0 auto;
+      transform: translate(-100%, -50%);
+      -o-transform: translate(-100%, -240%);
+      -ms-transform: translate(-100%, -240%);
+      -webkit-transform: translate(-100%, -240%);
+      -moz-transform: translate(-100%, -240%);
+    }
+
+    .cssload-main * {
+      font-size: 62px;
+    }
+
+    .cssload-heart {
+      animation: cssload-heart 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite normal;
+      -o-animation: cssload-heart 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -ms-animation: cssload-heart 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -webkit-animation: cssload-heart 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -moz-animation: cssload-heart 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      top: 50%;
+      content: "";
+      left: 50%;
+      position: absolute;
+    }
+
+    .cssload-heartL {
+      width: 1em;
+      height: 1em;
+      border: 1px solid #ff0000;
+      background-color: #ff0000;
+      content: "";
+      position: absolute;
+      display: block;
+      border-radius: 100%;
+      animation: cssload-heartL 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite normal;
+      -o-animation: cssload-heartL 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -ms-animation: cssload-heartL 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -webkit-animation: cssload-heartL 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -moz-animation: cssload-heartL 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      transform: translate(-28px, -27px);
+      -o-transform: translate(-28px, -27px);
+      -ms-transform: translate(-28px, -27px);
+      -webkit-transform: translate(-28px, -27px);
+      -moz-transform: translate(-28px, -27px);
+    }
+
+    .cssload-heartR {
+      width: 1em;
+      height: 1em;
+      border: 1px solid #ff0000;
+      background-color: #ff0000;
+      content: "";
+      position: absolute;
+      display: block;
+      border-radius: 100%;
+      transform: translate(28px, -27px);
+      -o-transform: translate(28px, -27px);
+      -ms-transform: translate(28px, -27px);
+      -webkit-transform: translate(28px, -27px);
+      -moz-transform: translate(28px, -27px);
+      animation: cssload-heartR 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite normal;
+      -o-animation: cssload-heartR 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -ms-animation: cssload-heartR 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -webkit-animation: cssload-heartR 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -moz-animation: cssload-heartR 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+    }
+
+    .cssload-square {
+      width: 1em;
+      height: 1em;
+      border: 1px solid #ff0000;
+      background-color: #ff0000;
+      position: relative;
+      display: block;
+      content: "";
+      transform: scale(1) rotate(-45deg);
+      -o-transform: scale(1) rotate(-45deg);
+      -ms-transform: scale(1) rotate(-45deg);
+      -webkit-transform: scale(1) rotate(-45deg);
+      -moz-transform: scale(1) rotate(-45deg);
+      animation: cssload-square 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite normal;
+      -o-animation: cssload-square 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -ms-animation: cssload-square 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -webkit-animation: cssload-square 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -moz-animation: cssload-square 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+    }
+
+    .cssload-shadow {
+      top: 97px;
+      left: 50%;
+      content: "";
+      position: relative;
+      display: block;
+      bottom: -0.5em;
+      width: 1em;
+      height: 0.24em;
+      background-color: rgb(215, 215, 215);
+      border: 1px solid rgb(215, 215, 215);
+      border-radius: 50%;
+      animation: cssload-shadow 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite normal;
+      -o-animation: cssload-shadow 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -ms-animation: cssload-shadow 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -webkit-animation: cssload-shadow 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+      -moz-animation: cssload-shadow 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite
+        normal;
+    }
+
+    @keyframes cssload-square {
+      50% {
+        border-radius: 100%;
+        transform: scale(0.5) rotate(-45deg);
+      }
+      100% {
+        transform: scale(1) rotate(-45deg);
+      }
+    }
+
+    @-o-keyframes cssload-square {
+      50% {
+        border-radius: 100%;
+        -o-transform: scale(0.5) rotate(-45deg);
+      }
+      100% {
+        -o-transform: scale(1) rotate(-45deg);
+      }
+    }
+
+    @-ms-keyframes cssload-square {
+      50% {
+        border-radius: 100%;
+        -ms-transform: scale(0.5) rotate(-45deg);
+      }
+      100% {
+        -ms-transform: scale(1) rotate(-45deg);
+      }
+    }
+
+    @-webkit-keyframes cssload-square {
+      50% {
+        border-radius: 100%;
+        -webkit-transform: scale(0.5) rotate(-45deg);
+      }
+      100% {
+        -webkit-transform: scale(1) rotate(-45deg);
+      }
+    }
+
+    @-moz-keyframes cssload-square {
+      50% {
+        border-radius: 100%;
+        -moz-transform: scale(0.5) rotate(-45deg);
+      }
+      100% {
+        -moz-transform: scale(1) rotate(-45deg);
+      }
+    }
+
+    @keyframes cssload-heart {
+      50% {
+        transform: rotate(360deg);
+      }
+      100% {
+        transform: rotate(720deg);
+      }
+    }
+
+    @-o-keyframes cssload-heart {
+      50% {
+        -o-transform: rotate(360deg);
+      }
+      100% {
+        -o-transform: rotate(720deg);
+      }
+    }
+
+    @-ms-keyframes cssload-heart {
+      50% {
+        -ms-transform: rotate(360deg);
+      }
+      100% {
+        -ms-transform: rotate(720deg);
+      }
+    }
+
+    @-webkit-keyframes cssload-heart {
+      50% {
+        -webkit-transform: rotate(360deg);
+      }
+      100% {
+        -webkit-transform: rotate(720deg);
+      }
+    }
+
+    @-moz-keyframes cssload-heart {
+      50% {
+        -moz-transform: rotate(360deg);
+      }
+      100% {
+        -moz-transform: rotate(720deg);
+      }
+    }
+
+    @keyframes cssload-heartL {
+      60% {
+        transform: scale(0.4);
+      }
+    }
+
+    @-o-keyframes cssload-heartL {
+      60% {
+        -o-transform: scale(0.4);
+      }
+    }
+
+    @-ms-keyframes cssload-heartL {
+      60% {
+        -ms-transform: scale(0.4);
+      }
+    }
+
+    @-webkit-keyframes cssload-heartL {
+      60% {
+        -webkit-transform: scale(0.4);
+      }
+    }
+
+    @-moz-keyframes cssload-heartL {
+      60% {
+        -moz-transform: scale(0.4);
+      }
+    }
+
+    @keyframes cssload-heartR {
+      40% {
+        transform: scale(0.4);
+      }
+    }
+
+    @-o-keyframes cssload-heartR {
+      40% {
+        -o-transform: scale(0.4);
+      }
+    }
+
+    @-ms-keyframes cssload-heartR {
+      40% {
+        -ms-transform: scale(0.4);
+      }
+    }
+
+    @-webkit-keyframes cssload-heartR {
+      40% {
+        -webkit-transform: scale(0.4);
+      }
+    }
+
+    @-moz-keyframes cssload-heartR {
+      40% {
+        -moz-transform: scale(0.4);
+      }
+    }
+
+    @keyframes cssload-shadow {
+      50% {
+        transform: scale(0.5);
+        border-color: rgb(228, 228, 228);
+      }
+    }
+
+    @-o-keyframes cssload-shadow {
+      50% {
+        -o-transform: scale(0.5);
+        border-color: rgb(228, 228, 228);
+      }
+    }
+
+    @-ms-keyframes cssload-shadow {
+      50% {
+        -ms-transform: scale(0.5);
+        border-color: rgb(228, 228, 228);
+      }
+    }
+
+    @-webkit-keyframes cssload-shadow {
+      50% {
+        -webkit-transform: scale(0.5);
+        border-color: rgb(228, 228, 228);
+      }
+    }
+
+    @-moz-keyframes cssload-shadow {
+      50% {
+        -moz-transform: scale(0.5);
+        border-color: rgb(228, 228, 228);
+      }
+    }
+
+    canvas {
+      position: absolute;
+      display: block;
+      opacity: 0.7;
+      touch-action: none;
+      pointer-events: none;
+    }
+
+    svg {
+      position: absolute;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Question Container -->
+  <div class="question-container container">
+    <div
+      class="tenor-gif-embed"
+      data-postid="25789758"
+      data-share-method="host"
+      data-width="100%">
+      <a href="https://tenor.com/view/tkthao219-bubududu-gif-25789758"
+        >Tkthao219 Bubududu Sticker</a
+      >
+      from
+      <a href="https://tenor.com/search/tkthao219-stickers"
+        >Tkthao219 Stickers</a
+      >
+    </div>
+    <script
+      type="text/javascript"
+      async
+      src="https://tenor.com/embed.js"></script>
+
+    <h2 class="question">Do you love me?</h2>
+    <div class="button-container">
+      <button class="yes-btn btn js-yes-btn">Yes</button>
+      <button class="no-btn btn js-no-btn">No</button>
+    </div>
+  </div>
+
+  <!-- Result Container -->
+  <div class="result-container container">
+    <video class="gif-result" src="cute love gif.mp4" autoplay loop></video>
+    <h2>I knew it😍!</h2>
+  </div>
+
+  <!-- Heart Loader -->
+  <div class="cssload-main">
+    <div class="cssload-heart">
+      <span class="cssload-heartL"></span>
+      <span class="cssload-heartR"></span>
+      <span class="cssload-square"></span>
+    </div>
+    <div class="cssload-shadow"></div>
+  </div>
+
+  <!-- SVG for Animated Heart (hidden) -->
+  <svg viewBox="0 0 600 552">
+    <path d="M300,107.77C284.68,55.67,239.76,0,162.31,0,64.83,0,0,82.08,0,171.71c0,.48,0,.95,0,1.43-.52,19.5,0,217.94,299.87,379.69v0l0,0,.05,0,0,0,0,0v0C600,391.08,600.48,192.64,600,173.14c0-.48,0-.95,0-1.43C600,82.08,535.17,0,437.69,0,360.24,0,315.32,55.67,300,107.77" fill="#ee5282"/>
+  </svg>
+
+  <!-- Canvas Element -->
+  <canvas data-engine="three.js r136" style="display: block; touch-action: none;"></canvas>
+
+  <!-- External Libraries -->
+  <script src='https://cdn.jsdelivr.net/npm/three@0.136.0/build/three.min.js'></script>
+  <script src='https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/controls/OrbitControls.js'></script>
+  <script src='https://unpkg.co/gsap@3/dist/gsap.min.js'></script>
+
+  <!-- Combined JavaScript -->
+  <script>
+    console.clear();
+
+    // ===== ANIMATED HEART (THREE.JS) =====
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      5000
+    );
+    camera.position.z = 500;
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setPixelRatio(window.devicePixelRatio > 1 ? 2 : 1);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    document.body.appendChild(renderer.domElement);
+
+    const controlsWebGL = new THREE.OrbitControls(camera, renderer.domElement);
+
+    // Create particles
+    const tl = gsap.timeline({
+      repeat: -1,
+      yoyo: true
+    });
+
+    const path = document.querySelector("path");
+    const length = path.getTotalLength();
+    const vertices = [];
+    for (let i = 0; i < length; i += 0.1) {
+      const point = path.getPointAtLength(i);
+      const vector = new THREE.Vector3(point.x, -point.y, 0);
+      vector.x += (Math.random() - 0.5) * 30;
+      vector.y += (Math.random() - 0.5) * 30;
+      vector.z += (Math.random() - 0.5) * 70;
+      vertices.push(vector);
+      tl.from(vector, {
+          x: 600 / 2,
+          y: -552 / 2,
+          z: 0,
+          ease: "power2.inOut",
+          duration: "random(2, 5)"
+        },
+        i * 0.002
+      );
+    }
+    const geometry = new THREE.BufferGeometry().setFromPoints(vertices);
+    const material = new THREE.PointsMaterial( { color: 0xee5282, blending: THREE.AdditiveBlending, size: 3 } );
+    const particles = new THREE.Points(geometry, material);
+    particles.position.x -= 600 / 2;
+    particles.position.y += 552 / 2;
+    scene.add(particles);
+
+    gsap.fromTo(scene.rotation, {
+      y: -0.2
+    }, {
+      y: 0.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power2.inOut',
+      duration: 3
+    });
+
+    function render() {
+      requestAnimationFrame(render);
+      geometry.setFromPoints(vertices);
+      renderer.render(scene, camera);
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener("resize", onWindowResize, false);
+    requestAnimationFrame(render);
+
+    // ===== DO YOU LOVE ME LOGIC =====
+    const yesBtn = document.querySelector('.js-yes-btn');
+    const noBtn = document.querySelector('.js-no-btn');
+    const questionContainer = document.querySelector('.question-container');
+    const resultContainer = document.querySelector('.result-container');
+    const cssloadMain = document.querySelector('.cssload-main');
+
+    yesBtn.addEventListener('click', () => {
+      questionContainer.style.display = 'none';
+      cssloadMain.style.display = 'block';
+      
+      setTimeout(() => {
+        cssloadMain.style.display = 'none';
+        resultContainer.style.display = 'block';
+        renderer.domElement.style.display = 'none';
+      }, 3000);
+    });
+
+    noBtn.addEventListener('click', () => {
+      const randomX = (Math.random() - 0.5) * 300;
+      const randomY = (Math.random() - 0.5) * 300;
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    });
+  </script>
+</body>
+</html>
